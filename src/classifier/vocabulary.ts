@@ -90,7 +90,7 @@ export const LABELS = {
 	},
 	bridged: {
 		value: "bridged",
-		name: "Bridged",
+		name: "Bridgy",
 		description: "Account bridged into atproto by Bridgy Fed.",
 	},
 	other: {
