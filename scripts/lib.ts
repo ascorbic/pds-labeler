@@ -32,13 +32,17 @@ export async function login(did: string, password: string): Promise<Session> {
 	return { did, pds, accessJwt };
 }
 
+/**
+ * Call an XRPC procedure. Omit `body` for procedures that take no input:
+ * some PDSes reject a body (even `{}`) on those.
+ */
 export async function xrpc<T = unknown>(
 	session: Session,
 	method: string,
 	body?: unknown,
 ): Promise<T> {
 	const res = await fetch(`${session.pds}/xrpc/${method}`, {
-		method: body === undefined ? "GET" : "POST",
+		method: "POST",
 		headers: {
 			authorization: `Bearer ${session.accessJwt}`,
 			...(body === undefined ? {} : { "content-type": "application/json" }),

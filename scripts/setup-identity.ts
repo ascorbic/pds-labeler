@@ -23,7 +23,7 @@ if (!did.startsWith("did:plc:")) {
 const session = await login(did, requireEnv("LABELER_PASSWORD"));
 
 if (command === "request") {
-	await xrpc(session, "com.atproto.identity.requestPlcOperationSignature", {});
+	await xrpc(session, "com.atproto.identity.requestPlcOperationSignature");
 	console.log(
 		"A confirmation token has been emailed to the labeller account. Run `submit <token>` next.",
 	);
