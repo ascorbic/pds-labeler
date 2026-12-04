@@ -14,6 +14,10 @@ const OUTBOX_BATCH = 500;
 /** listRepos page size. Each page can mean up to this many DID resolutions. */
 const LIST_REPOS_PAGE = 100;
 const RESOLVE_CONCURRENCY = 8;
+/** A sync job is dropped after this many failed listRepos pages in a row. */
+const SYNC_MAX_FAILURES = 5;
+const SYNC_RETRY_BASE_MS = 30 * 1000;
+const SYNC_RETRY_MAX_MS = 30 * 60 * 1000;
 const USER_AGENT = "pds-labeler (+https://github.com/ascorbic/pds-labeler)";
 
 export interface IdentityStats {
@@ -65,6 +69,21 @@ export class IdentityDO extends DurableObject<Cloudflare.Env> {
 				cursor TEXT NOT NULL DEFAULT ''
 			);
 		`);
+		// Columns added after the first deploy. turn orders jobs round-robin;
+		// failures and retry_at back off a host whose listRepos is failing.
+		const columns = new Set(
+			this.#sql
+				.exec<{ name: string }>("PRAGMA table_info(sync_jobs)")
+				.toArray()
+				.map((c) => c.name),
+		);
+		for (const [name, type] of [
+			["turn", "INTEGER NOT NULL DEFAULT 0"],
+			["failures", "INTEGER NOT NULL DEFAULT 0"],
+			["retry_at", "INTEGER NOT NULL DEFAULT 0"],
+		] as const) {
+			if (!columns.has(name)) this.#sql.exec(`ALTER TABLE sync_jobs ADD COLUMN ${name} ${type}`);
+		}
 		this.#seq = this.#storedCursor();
 	}
 
@@ -266,12 +285,21 @@ export class IdentityDO extends DurableObject<Cloudflare.Env> {
 		await this.#ensureAlarm(ALARM_BUSY_MS);
 	}
 
-	/** Process one listRepos page for the oldest sync job. */
-	async #syncStep(fetcher: typeof fetch = fetch): Promise<void> {
+	/**
+	 * Process one listRepos page for the job that has waited longest, so hosts
+	 * take turns: a large host can't hold up the rest of the queue.
+	 */
+	async #syncStep(fetcher: typeof fetch = fetch, now = Date.now()): Promise<void> {
 		const job = this.#sql
-			.exec<{ host: string; cursor: string }>("SELECT host, cursor FROM sync_jobs LIMIT 1")
+			.exec<{ host: string; cursor: string; failures: number }>(
+				"SELECT host, cursor, failures FROM sync_jobs WHERE retry_at <= ? ORDER BY turn, host LIMIT 1",
+				now,
+			)
 			.toArray()[0];
 		if (!job) return;
+		const turn = this.#sql
+			.exec<{ n: number }>("SELECT COALESCE(MAX(turn), 0) + 1 AS n FROM sync_jobs")
+			.one().n;
 		const url = new URL(`https://${job.host}/xrpc/com.atproto.sync.listRepos`);
 		url.searchParams.set("limit", String(LIST_REPOS_PAGE));
 		if (job.cursor) url.searchParams.set("cursor", job.cursor);
@@ -285,8 +313,22 @@ export class IdentityDO extends DurableObject<Cloudflare.Env> {
 			if (!res.ok) throw new Error(`listRepos ${res.status}`);
 			page = await res.json();
 		} catch (err) {
-			console.warn(`listRepos failed for ${job.host}`, err);
-			this.#sql.exec("DELETE FROM sync_jobs WHERE host = ?", job.host);
+			const failures = job.failures + 1;
+			if (failures >= SYNC_MAX_FAILURES) {
+				console.warn(`listRepos failed ${failures} times for ${job.host}; dropping its sync`, err);
+				this.#sql.exec("DELETE FROM sync_jobs WHERE host = ?", job.host);
+				return;
+			}
+			// Keep the cursor so the retry resumes from the failed page.
+			const delay = Math.min(SYNC_RETRY_BASE_MS * 2 ** (failures - 1), SYNC_RETRY_MAX_MS);
+			console.warn(`listRepos failed for ${job.host}; retrying in ${delay / 1000}s`, err);
+			this.#sql.exec(
+				"UPDATE sync_jobs SET failures = ?, retry_at = ?, turn = ? WHERE host = ?",
+				failures,
+				now + delay,
+				turn,
+				job.host,
+			);
 			return;
 		}
 
@@ -318,7 +360,12 @@ export class IdentityDO extends DurableObject<Cloudflare.Env> {
 			const next =
 				typeof page.cursor === "string" && (page.repos?.length ?? 0) > 0 ? page.cursor : null;
 			if (next && next !== job.cursor) {
-				this.#sql.exec("UPDATE sync_jobs SET cursor = ? WHERE host = ?", next, job.host);
+				this.#sql.exec(
+					"UPDATE sync_jobs SET cursor = ?, turn = ?, failures = 0, retry_at = 0 WHERE host = ?",
+					next,
+					turn,
+					job.host,
+				);
 			} else {
 				this.#sql.exec("DELETE FROM sync_jobs WHERE host = ?", job.host);
 			}
@@ -327,8 +374,8 @@ export class IdentityDO extends DurableObject<Cloudflare.Env> {
 	}
 
 	/** Run one sync step now (for tests and admin use). */
-	async runSyncStep(fetcher?: typeof fetch): Promise<void> {
-		await this.#syncStep(fetcher);
+	async runSyncStep(fetcher?: typeof fetch, now?: number): Promise<void> {
+		await this.#syncStep(fetcher, now);
 	}
 
 	// --- Alarm -----------------------------------------------------------
@@ -344,15 +391,20 @@ export class IdentityDO extends DurableObject<Cloudflare.Env> {
 		await this.#ensureConnected();
 		await this.drainOutbox();
 		await this.#syncStep();
-		const busy =
-			this.#sql
-				.exec<{ n: number }>(
-					"SELECT (SELECT count(*) FROM sync_jobs) + (SELECT count(*) FROM outbox) AS n",
-				)
-				.one().n > 0;
-		if (busy || this.#meta("running") === "1") {
-			await this.ctx.storage.setAlarm(Date.now() + (busy ? ALARM_BUSY_MS : ALARM_IDLE_MS));
-		}
+		const now = Date.now();
+		const { ready, nextRetry } = this.#sql
+			.exec<{ ready: number; nextRetry: number | null }>(
+				`SELECT
+					(SELECT count(*) FROM sync_jobs WHERE retry_at <= ?) + (SELECT count(*) FROM outbox) AS ready,
+					(SELECT MIN(retry_at) FROM sync_jobs WHERE retry_at > ?) AS nextRetry`,
+				now,
+				now,
+			)
+			.one();
+		let delay: number | null = this.#meta("running") === "1" ? ALARM_IDLE_MS : null;
+		if (nextRetry !== null) delay = Math.min(delay ?? Infinity, Math.max(nextRetry - now, 0));
+		if (ready > 0) delay = ALARM_BUSY_MS;
+		if (delay !== null) await this.ctx.storage.setAlarm(now + delay);
 	}
 
 	// --- Queries ---------------------------------------------------------
@@ -387,7 +439,7 @@ export class IdentityDO extends DurableObject<Cloudflare.Env> {
 			members: this.#sql.exec<{ n: number }>("SELECT count(*) AS n FROM members").one().n,
 			outbox: this.#sql.exec<{ n: number }>("SELECT count(*) AS n FROM outbox").one().n,
 			syncJobs: this.#sql
-				.exec<{ host: string }>("SELECT host FROM sync_jobs")
+				.exec<{ host: string }>("SELECT host FROM sync_jobs ORDER BY turn, host")
 				.toArray()
 				.map((r) => r.host),
 		};

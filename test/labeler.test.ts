@@ -220,6 +220,109 @@ describe("IdentityDO → LabelerDO", () => {
 		expect(await current("did:plc:jjjgood")).toEqual(["pds-tidepool"]);
 		expect((await identity().listMembers(host)).dids).toEqual(["did:plc:jjjgood"]);
 	});
+
+	it("takes turns between sync jobs so a large host doesn't block small ones", async () => {
+		const big = "big.example.invalid";
+		const small = "small.example.invalid";
+		const fetched: string[] = [];
+		const fakeFetch = (async (input: RequestInfo | URL) => {
+			const url = new URL(input instanceof Request ? input.url : input);
+			if (url.pathname === "/xrpc/com.atproto.sync.listRepos") {
+				fetched.push(url.hostname);
+				if (url.hostname === small) {
+					return Response.json({ repos: [{ did: "did:plc:smallone", active: true }] });
+				}
+				// The big host always has another page.
+				const page = Number(url.searchParams.get("cursor") ?? 0) + 1;
+				return Response.json({
+					cursor: String(page),
+					repos: [{ did: `did:plc:big${page}`, active: true }],
+				});
+			}
+			const did = url.pathname.slice(1);
+			const endpoint = `https://${did.startsWith("did:plc:big") ? big : small}`;
+			return Response.json({
+				id: did,
+				service: [
+					{ id: "#atproto_pds", type: "AtprotoPersonalDataServer", serviceEndpoint: endpoint },
+				],
+			});
+		}) as typeof fetch;
+
+		// Its own instance, so jobs queued by earlier tests don't interfere.
+		const sync = exports.IdentityDO.getByName("sync-turns");
+		await sync.syncHost(big);
+		await runInDurableObject(sync, async (instance: IdentityDO) => {
+			// Give the big host a head start.
+			await instance.runSyncStep(fakeFetch);
+			await instance.runSyncStep(fakeFetch);
+		});
+		await sync.syncHost(small);
+		await runInDurableObject(sync, async (instance: IdentityDO) => {
+			await instance.runSyncStep(fakeFetch);
+			await instance.runSyncStep(fakeFetch);
+			expect(instance.stats().syncJobs).toEqual([big]);
+		});
+		expect(fetched).toEqual([big, big, small, big]);
+		expect(await sync.getHost("did:plc:smallone")).toBe(small);
+	});
+
+	it("retries a failed listRepos page from its cursor, then drops the host after repeated failures", async () => {
+		const host = "flaky.example.invalid";
+		let failing = false;
+		const requested: (string | null)[] = [];
+		const fakeFetch = (async (input: RequestInfo | URL) => {
+			const url = new URL(input instanceof Request ? input.url : input);
+			if (url.pathname === "/xrpc/com.atproto.sync.listRepos") {
+				requested.push(url.searchParams.get("cursor"));
+				if (failing) return new Response("nope", { status: 502 });
+				const cursor = url.searchParams.get("cursor");
+				return cursor
+					? Response.json({ repos: [{ did: "did:plc:flakytwo", active: true }] })
+					: Response.json({ cursor: "p2", repos: [{ did: "did:plc:flakyone", active: true }] });
+			}
+			const did = url.pathname.slice(1);
+			return Response.json({
+				id: did,
+				service: [
+					{
+						id: "#atproto_pds",
+						type: "AtprotoPersonalDataServer",
+						serviceEndpoint: `https://${host}`,
+					},
+				],
+			});
+		}) as typeof fetch;
+
+		const sync = exports.IdentityDO.getByName("sync-retry");
+		await sync.syncHost(host);
+		await runInDurableObject(sync, async (instance: IdentityDO) => {
+			let now = Date.now();
+			await instance.runSyncStep(fakeFetch, now); // page 1
+			failing = true;
+			await instance.runSyncStep(fakeFetch, now); // page 2 fails
+			await instance.runSyncStep(fakeFetch, now); // backing off: no request
+			expect(requested).toEqual([null, "p2"]);
+			expect(instance.stats().syncJobs).toEqual([host]);
+
+			failing = false;
+			now += 60 * 60 * 1000;
+			await instance.runSyncStep(fakeFetch, now); // resumes at page 2
+			expect(requested).toEqual([null, "p2", "p2"]);
+			expect(instance.stats().syncJobs).toEqual([]);
+
+			// A host that keeps failing is dropped after five tries.
+			failing = true;
+			await instance.syncHost(host);
+			for (let i = 0; i < 5; i++) {
+				now += 60 * 60 * 1000;
+				await instance.runSyncStep(fakeFetch, now);
+			}
+			expect(instance.stats().syncJobs).toEqual([]);
+		});
+		expect(await sync.getHost("did:plc:flakyone")).toBe(host);
+		expect(await sync.getHost("did:plc:flakytwo")).toBe(host);
+	});
 });
 
 describe("Worker routes", () => {
