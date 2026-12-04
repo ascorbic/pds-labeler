@@ -1,8 +1,8 @@
 {
-	"name": "worker-template",
+	"name": "pds-labeler",
 	"version": "0.0.0",
 	"private": true,
-	"description": "Template for standalone Cloudflare Workers",
+	"description": "atproto labeller that labels accounts by the PDS software their host runs",
 	"keywords": [],
 	"license": "MIT",
 	"author": "Matt Kane",
@@ -15,11 +15,21 @@
 		"types": "cf workers types",
 		"test": "vp test",
 		"check": "vp check",
-		"fix": "vp check --fix"
+		"fix": "vp check --fix",
+		"keygen": "node scripts/keygen.ts",
+		"setup-identity": "node scripts/setup-identity.ts",
+		"publish-service": "node scripts/publish-service.ts"
+	},
+	"dependencies": {
+		"@atcute/cbor": "^2.3.8",
+		"@atcute/multibase": "^1.2.5",
+		"@noble/curves": "^2.4.0",
+		"@noble/hashes": "^2.4.0"
 	},
 	"devDependencies": {
 		"@cloudflare/vite-plugin": "2.0.0-rc.9",
 		"@cloudflare/vitest-plugin": "^1.10.3",
+		"@types/node": "^22.20.7",
 		"cf": "1.0.0-rc.7",
 		"typescript": "^7.0.2",
 		"vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",
