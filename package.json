@@ -17,8 +17,8 @@
 		"check": "vp check",
 		"fix": "vp check --fix",
 		"keygen": "node scripts/keygen.ts",
-		"setup-identity": "node scripts/setup-identity.ts",
-		"publish-service": "node scripts/publish-service.ts"
+		"setup-identity": "node --env-file-if-exists=.env scripts/setup-identity.ts",
+		"publish-service": "node --env-file-if-exists=.env scripts/publish-service.ts"
 	},
 	"dependencies": {
 		"@atcute/cbor": "^2.3.8",

@@ -36,7 +36,7 @@ The label vocabulary is a fixed allowlist in [src/classifier/vocabulary.ts](src/
 1. **Create the labeller account.** Use a dedicated account on any PDS. Set `LABELER_DID` in [cloudflare.config.ts](cloudflare.config.ts).
 2. **Generate a signing key:** `pnpm keygen`. Store the private key as the `LABELER_SIGNING_KEY` secret on the Worker, and set an `ADMIN_TOKEN` secret too.
 3. **Deploy.** Connect the repo to [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) (build command empty, deploy command `pnpm run deploy`), or run `pnpm run deploy` locally. If the deploy doesn't create the `pds-labeler-fingerprint` queue for you, create it with `cf queues create`.
-4. **Add the key and endpoint to the DID document.** This uses the PDS's PLC signing flow, which emails a confirmation token:
+4. **Add the key and endpoint to the DID document.** This uses the PDS's PLC signing flow, which emails a confirmation token. `setup-identity` and `publish-service` also read these variables from a `.env` file in the repo root:
    ```sh
    export LABELER_DID=did:plc:… LABELER_PASSWORD=<app password>
    pnpm setup-identity request
