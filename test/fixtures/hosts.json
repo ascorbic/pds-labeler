@@ -1,0 +1,740 @@
+[
+	{
+		"case": "cirrus",
+		"host": "pds.mk.gg",
+		"responses": {
+			"/xrpc/_health": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json",
+					"server": "cloudflare"
+				},
+				"body": "{\"status\":\"ok\",\"version\":\"cirrus 0.20.2\"}"
+			},
+			"/xrpc/com.atproto.server.describeServer": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json",
+					"server": "cloudflare"
+				},
+				"body": "{\"did\":\"did:web:pds.mk.gg\",\"availableUserDomains\":[],\"inviteCodeRequired\":false}"
+			},
+			"/": {
+				"status": 200,
+				"headers": {
+					"content-type": "text/html; charset=UTF-8",
+					"server": "cloudflare"
+				},
+				"body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>\u2601\ufe0f</title>\n<style>\n* { margin: 0; padding: 0; box-sizing: border-box; }\nbody {\n\tmin-height: 100vh;\n\tdisplay: flex;\n\tflex-direction: column;\n\tjustify-content: center;\n\talign-items: center;\n\tfont-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;\n\tbackground: #f0f0f0;\n\tcolor: #000;\n\tpadding: 2rem;\n}\n.cloud { font-size: clamp(4rem, 15vw, 10rem); line-height: 1; }\n.name { font-size: clamp(1.5rem, 5vw, 3rem); font-weight: 700; letter-spacing: 0.2em; margin: 1rem 0; }\n.what { font-size: clamp(0.8rem, 2vw, 1rem); color: #666; max-width: 300px; text-align: center; }\n.handle { font-size: clamp(0.9rem, 2.5vw, 1.2rem); margin-top: 2rem; padding: 0.5rem 1rem; border: 2px solid #000; }\n:is(.handle, .name) a { color: inherit; text-decoration: none; }\n:is(.handle, .name) a:hover { text-decoration: underline; }\n.version { position: fixed; bottom: 1rem; right: 1rem; font-size: 0.7rem; color: #999; }\n</style>\n</head>\n<body>\n<div class=\"cloud\">\u2601\ufe0f</div>\n<div class=\"name\"><a href=\"https://github.com/ascorbic/cirrus\">CIRRUS</a></div>\n<div class=\"what\">a personal data server for the atmosphere</div>\n<div class=\"handle\"><a href=\"https://bsky.app/profile/pds.mk.gg\" target=\"_blank\">@pds.mk.gg</a></div>\n<div class=\"version\">v0.20.2</div>\n</body>\n</html>"
+			}
+		}
+	},
+	{
+		"case": "tranquil",
+		"host": "pds.witchcraft.systems",
+		"responses": {
+			"/xrpc/_health": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"version\":\"tranquil 0.9.1\"}"
+			},
+			"/xrpc/com.atproto.server.describeServer": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"availableUserDomains\":[\".pds.witchcraft.systems\"],\"inviteCodeRequired\":true,\"did\":\"did:web:pds.witchcraft.systems\",\"links\":{\"termsOfService\":\"https://git.witchcraft.systems/scientific-witchery/pds-starter-pack/src/branch/main/TOS.md\"},\"contact\":{\"email\":\"pds@witchcraft.systems\"},\"version\":\"0.9.1\",\"availableCommsChannels\":[\"email\"],\"channelVerificationRequired\":false,\"selfHostedDidWebEnabled\":false}"
+			},
+			"/": {
+				"status": 200,
+				"headers": {
+					"content-type": "text/html",
+					"server": "nginx"
+				},
+				"body": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>pds.witchcraft.systems</title>\n    <script type=\"module\" crossorigin src=\"/assets/index-CP1NlhoO.js\"></script>\n    <link rel=\"stylesheet\" crossorigin href=\"/assets/index-tn0RQdqM.css\">\n      \n    <link rel=\"icon\" href=\"/favicon.ico\" sizes=\"any\" />\n    <link rel=\"icon\" type=\"image/png\" href=\"/icon-512.png\" />\n    <link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\" />\n    <!-- link previews: the card is public/og.png, rendered from witchcraft-systems-js og/card.html?k=dash -->\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:title\" content=\"ATProto Personal Data Sanctum\" />\n    <meta property=\"og:url\" content=\"https://pds.witchcraft.systems/\" />\n    <meta property=\"og:image\" content=\"https://pds.witchcraft.systems/og.png\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:image:alt\" content=\"pds.witchcraft.systems\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:image\" content=\"https://pds.witchcraft.systems/og.png\" />\n    <script>\n      // the wcs layout's palette (I or F), set before the first paint; other themes ignore it\n      try { document.documentElement.setAttribute(\"data-wcs-theme\", localStorage.getItem(\"wcs-theme\") === \"f\" ? \"f\" : \"i\"); } catch (e) {}\n    </script>\n  </head>\n  <body>\n    <div id=\"app\"></div>\n  </body>\n</html>\n"
+			}
+		}
+	},
+	{
+		"case": "knot",
+		"host": "knot1.tangled.sh",
+		"responses": {
+			"/xrpc/_health": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json",
+					"server": "cloudflare"
+				},
+				"body": "{\"version\":\"knot 1.20.1\"}"
+			},
+			"/xrpc/com.atproto.server.describeServer": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json",
+					"server": "cloudflare"
+				},
+				"body": "{\"availableUserDomains\":[],\"did\":\"did:web:knot1.tangled.sh\"}"
+			},
+			"/": {
+				"status": 200,
+				"headers": {
+					"content-type": "text/html; charset=utf-8",
+					"server": "cloudflare"
+				},
+				"body": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>knot</title>\n    <style>\n      :root { color-scheme: light dark; }\n      body { font-family: system-ui, sans-serif; }\n      .callout { font-weight: 600; }\n    </style>\n  </head>\n  <body>\n    <h1>Baby's first Knot</h1>\n    <p>This is a Knot server: a git host on a network of federated servers that make up <a href=\"https://tangled.org\">Tangled</a>.</p>\n    <p class=\"callout\">\n      Operator! Please customize this page! It's your time to shine! Something unique? Something creative?\n      We made it easy using the <code>homepage.path</code> in the knot config.\n    </p>\n  <script type=\"module\" src=\"https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092\" integrity=\"sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==\" data-cf-beacon='{\"version\":\"2024.11.0\",\"token\":\"e662cb76f9bc46669f27ef3b701145f6\",\"r\":1,\"spa\":2}' crossorigin=\"anonymous\"></script>\n</body>\n</html>\n"
+			}
+		}
+	},
+	{
+		"case": "cocoon",
+		"host": "cocoon.hailey.at",
+		"responses": {
+			"/xrpc/_health": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json",
+					"server": "cloudflare"
+				},
+				"body": "{\"spacesMigration\":{\"publisher\":\"waiting\",\"total\":565,\"storesMigrated\":565,\"keysPublished\":30,\"unpublishable\":0,\"deactivated\":0,\"failing\":0,\"sweepFailing\":0},\"version\":\"cocoon 2ccf26e\"}\n"
+			},
+			"/xrpc/com.atproto.server.describeServer": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json",
+					"server": "cloudflare"
+				},
+				"body": "{\"inviteCodeRequired\":true,\"phoneVerificationRequired\":false,\"availableUserDomains\":[\".cocoon.hailey.at\"],\"links\":{},\"contact\":{\"email\":\"me@haileyok.com\"},\"did\":\"did:web:cocoon.hailey.at\"}\n"
+			},
+			"/": {
+				"status": 200,
+				"headers": {
+					"content-type": "text/plain; charset=UTF-8",
+					"server": "cloudflare"
+				},
+				"body": "\n\n                                 ....-*%%%##### \n                     .%#+++****#%%%%%%%%%#+:....\n            .%+++**++++*%%%%.....               \n     .%+++*****#%%%%#.. %#%...                  \n ***+*****%%%%%...       =..                    \n *****%%%%..            +=++..                  \n %%%%%...             .+----==++.               \n                     .-::----===++              \n                   .=-:.------==+++             \n                   +-:::-:----===++..           \n                   =-::-----:-==+++-.           \n                  .==*=------==++++.            \n                  +-:--=++===*=--++.            \n                  +:::--:=++=----=+..           \n                  *::::---=+#----=+.            \n                  =::::----=+#---=+..           \n                  .::::----==+=--=+..           \n                  .-::-----==++=-=+..           \n                   -::-----==++===+..           \n                   =::-----==++==++             \n                   +::----:==++=+++             \n                   :-:----:==+++++.             \n                   .=:=----=+++++.              \n                    +=-=====+++..               \n                     =====++.                   \n                      =++...                    \n\n\nThis is an AT Protocol Personal Data Server (aka, an atproto PDS)\n\nCode: https://github.com/haileyok/cocoon\nVersion: 2ccf26e\n"
+			}
+		}
+	},
+	{
+		"case": "ref-express",
+		"host": "pds.macknz.com",
+		"responses": {
+			"/xrpc/_health": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json; charset=utf-8",
+					"x-powered-by": "Express"
+				},
+				"body": "{\"version\":\"0.4.6000\",\"spacesMigration\":{\"publisher\":\"idle\",\"total\":2,\"storesMigrated\":2,\"keysPublished\":2,\"unpublishable\":0,\"deactivated\":0,\"failing\":0,\"sweepFailing\":0}}"
+			},
+			"/xrpc/com.atproto.server.describeServer": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json; charset=utf-8",
+					"x-powered-by": "Express"
+				},
+				"body": "{\"did\":\"did:web:pds.macknz.com\",\"availableUserDomains\":[\".pds.macknz.com\"],\"inviteCodeRequired\":true,\"blobUploadLimit\":52428800,\"links\":{},\"contact\":{}}"
+			},
+			"/": {
+				"status": 200,
+				"headers": {
+					"content-type": "text/plain; charset=utf-8",
+					"x-powered-by": "Express"
+				},
+				"body": "\n         __                         __\n        /\\ \\__                     /\\ \\__\n    __  \\ \\ ,_\\  _____   _ __   ___\\ \\ ,_\\   ___\n  /'__'\\ \\ \\ \\/ /\\ '__'\\/\\''__\\/ __'\\ \\ \\/  / __'\\\n /\\ \\L\\.\\_\\ \\ \\_\\ \\ \\L\\ \\ \\ \\//\\ \\L\\ \\ \\ \\_/\\ \\L\\ \\\n \\ \\__/.\\_\\\\ \\__\\\\ \\ ,__/\\ \\_\\\\ \\____/\\ \\__\\ \\____/\n  \\/__/\\/_/ \\/__/ \\ \\ \\/  \\/_/ \\/___/  \\/__/\\/___/\n                   \\ \\_\\\n                    \\/_/\n\n\nThis is an AT Protocol Personal Data Server (aka, an atproto PDS)\n\nMost API routes are under /xrpc/\n\n      Code: https://github.com/bluesky-social/atproto\n Self-Host: https://github.com/bluesky-social/pds\n  Protocol: https://atproto.com\n"
+			}
+		}
+	},
+	{
+		"case": "ref-npm",
+		"host": "eurosky.social",
+		"responses": {
+			"/xrpc/_health": {
+				"status": 200,
+				"headers": {
+					"x-powered-by": "Express",
+					"content-type": "application/json; charset=utf-8"
+				},
+				"body": "{\"version\":\"0.6.0\",\"spacesMigration\":{\"publisher\":\"idle\",\"total\":43006,\"storesMigrated\":43006,\"keysPublished\":41870,\"unpublishable\":119,\"deactivated\":1017,\"failing\":0,\"sweepFailing\":0}}"
+			},
+			"/xrpc/com.atproto.server.describeServer": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"inviteCodeRequired\":false,\"phoneVerificationRequired\":true,\"availableUserDomains\":[\".eurosky.social\",\".mu.social\"],\"links\":{\"privacyPolicy\":\"https://eurosky.tech/accounts/privacy\",\"termsOfService\":\"https://eurosky.tech/accounts/terms\"},\"contact\":{\"email\":\"pds@eurosky.tech\"},\"did\":\"did:web:eurosky.social\"}"
+			},
+			"/": {
+				"status": 200,
+				"headers": {
+					"content-type": "text/html; charset=utf-8"
+				},
+				"body": "<!DOCTYPE html>\n<html lang=\"en\" class=\"\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/icons/android-icon-192x192.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"96x96\" href=\"/icons/favicon-96x96.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/icons/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/icons/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/icons/apple-icon-180x180.png\" />\n    <link rel=\"manifest\" href=\"/icons/icons_manifest.json\" />\n    <meta name=\"msapplication-TileColor\" content=\"#ffffff\" />\n    <meta name=\"msapplication-TileImage\" content=\"/icons/ms-icon-144x144.png\" />\n      <meta name=\"theme-color\" content=\"#ffffff\" media=\"(prefers-color-scheme: light)\" />\n      <meta name=\"theme-color\" content=\"#0f172b\" media=\"(prefers-color-scheme: dark)\" />\n\n    <meta name=\"description\" content=\"Your Portal to the Atmosphere\" data-inertia />\n\n    <!-- Facebook Meta Tags -->\n    <meta property=\"og:url\" content=\"https://portal.eurosky.tech/\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:title\" content=\"Eurosky Portal\" />\n    <meta property=\"og:description\" content=\"Your Portal to the Atmosphere\" />\n    <meta property=\"og:image\" content=\"https://portal.eurosky.tech/assets/og-image-BXE3tzm-.png\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n\n    <!-- Twitter Meta Tags -->\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta property=\"twitter:domain\" content=\"portal.eurosky.tech\" />\n    <meta property=\"twitter:url\" content=\"https://portal.eurosky.tech/\" />\n    <meta name=\"twitter:title\" content=\"Eurosky Portal\" />\n    <meta name=\"twitter:description\" content=\"Your Portal to the Atmosphere\" />\n    <meta name=\"twitter:image\" content=\"https://portal.eurosky.tech/assets/og-image-BXE3tzm-.png\" />\n\n<link rel=\"preload\" as=\"style\" href=\"/assets/app-z9m1frfj.css\"/>\n<link rel=\"modulepreload\" href=\"/assets/app-Cb4JEu3L.js\"/>\n<script type=\"module\" defer nonce=\"LKKIIO6pZ5c_NWLb\" src=\"/assets/app-Cb4JEu3L.js\"></script>\n<link rel=\"stylesheet\" href=\"/assets/app-z9m1frfj.css\"/>\n<title data-inertia=\"\">Eurosky Portal</title>\n\n  </head>\n\n  <body><script data-page=\"app\" type=\"application/json\">{\"component\":\"home\",\"url\":\"\\/\",\"version\":\"2952d6bb38321a9c1b82be9a08ddcdce\",\"props\":{\"isAuthenticated\":false,\"sections\":[{\"apps\":[{\"atUri\":\"at:\\/\\/did:plc:b63bmauox6z5rbibwrhxrdnw\\/fyi.atstore.listing.detail\\/3moebodfjt2oq\",\"madeInEurope\":true,\"listing\":{\"iconUrl\":\"https:\\/\\/cdn.bsky.app\\/img\\/feed_fullsize\\/plain\\/did:plc:b63bmauox6z5rbibwrhxrdnw\\/bafkreihcsko7rgpjrwelilwqrbjtmkhegzcxgmdr6o7v7grz7vou76s4fi@png\",\"name\":\"atmo.rsvp\",\"rating\":\"5\",\"reviewCount\":1,\"tagline\":\"Events for the open social web\"},\"rkey\":\"3moebodfjt2oq\"},{\"atUri\":\"at:\\/\\/did:plc:24kqkp"
+			}
+		}
+	},
+	{
+		"case": "ref-noexpress",
+		"host": "bsky.readiefur.com",
+		"responses": {
+			"/xrpc/_health": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json; charset=utf-8",
+					"server": "cloudflare"
+				},
+				"body": "{\"version\":\"0.4.6000\",\"spacesMigration\":{\"publisher\":\"idle\",\"total\":2,\"storesMigrated\":2,\"keysPublished\":2,\"unpublishable\":0,\"deactivated\":0,\"failing\":0,\"sweepFailing\":0}}"
+			},
+			"/xrpc/com.atproto.server.describeServer": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json; charset=utf-8",
+					"server": "cloudflare"
+				},
+				"body": "{\"did\":\"did:web:bsky.readiefur.com\",\"availableUserDomains\":[\".bsky.readiefur.com\"],\"inviteCodeRequired\":true,\"blobUploadLimit\":52428800,\"links\":{},\"contact\":{}}"
+			},
+			"/": {
+				"status": 200,
+				"headers": {
+					"content-type": "text/plain; charset=utf-8",
+					"server": "cloudflare"
+				},
+				"body": "\n         __                         __\n        /\\ \\__                     /\\ \\__\n    __  \\ \\ ,_\\  _____   _ __   ___\\ \\ ,_\\   ___\n  /'__'\\ \\ \\ \\/ /\\ '__'\\/\\''__\\/ __'\\ \\ \\/  / __'\\\n /\\ \\L\\.\\_\\ \\ \\_\\ \\ \\L\\ \\ \\ \\//\\ \\L\\ \\ \\ \\_/\\ \\L\\ \\\n \\ \\__/.\\_\\\\ \\__\\\\ \\ ,__/\\ \\_\\\\ \\____/\\ \\__\\ \\____/\n  \\/__/\\/_/ \\/__/ \\ \\ \\/  \\/_/ \\/___/  \\/__/\\/___/\n                   \\ \\_\\\n                    \\/_/\n\n\nThis is an AT Protocol Personal Data Server (aka, an atproto PDS)\n\nMost API routes are under /xrpc/\n\n      Code: https://github.com/bluesky-social/atproto\n Self-Host: https://github.com/bluesky-social/pds\n  Protocol: https://atproto.com\n"
+			}
+		}
+	},
+	{
+		"case": "rsky",
+		"host": "pds.jogga.fit",
+		"responses": {
+			"/xrpc/_health": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json",
+					"server": "cloudflare"
+				},
+				"body": "{\"version\":\"1.14.19\"}"
+			},
+			"/xrpc/com.atproto.server.describeServer": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json",
+					"server": "cloudflare"
+				},
+				"body": "{\"inviteCodeRequired\":true,\"availableUserDomains\":[\".jogga.fit\"],\"links\":{},\"contact\":{},\"did\":\"did:web:pds.jogga.fit\",\"blobUploadLimit\":5242880}"
+			},
+			"/": {
+				"status": 200,
+				"headers": {
+					"content-type": "text/plain; charset=utf-8",
+					"server": "cloudflare"
+				},
+				"body": "\n    .------..------..------..------.\n    |R.--. ||S.--. ||K.--. ||Y.--. |\n    | :(): || :/\\: || :/\\: || (\\/) |\n    | ()() || :\\/: || :\\/: || :\\/: |\n    | '--'R|| '--'S|| '--'K|| '--'Y|\n    `------'`------'`------'`------'\n    .------..------..------.\n    |P.--. ||D.--. ||S.--. |\n    | :/\\: || :/\\: || :/\\: |\n    | (__) || (__) || :\\/: |\n    | '--'P|| '--'D|| '--'S|\n    `------'`------'`------'\n    \n    This is an atproto [https://atproto.com] Personal Data Server (PDS) running the rsky-pds codebase [https://github.com/blacksky-algorithms/rsky]\n\n    Most API routes are under /xrpc/\n    "
+			}
+		}
+	},
+	{
+		"case": "vlpds",
+		"host": "vlpds.jazco.dev",
+		"responses": {
+			"/xrpc/_health": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"version\":\"1.5.1+8ba1d55ac93d\"}"
+			},
+			"/xrpc/com.atproto.server.describeServer": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"availableUserDomains\":[\".vlpds.jazco.dev\"],\"blobUploadLimit\":104857600,\"contact\":{\"email\":\"abuse@vlpds.jazco.dev\"},\"did\":\"did:web:vlpds.jazco.dev\",\"inviteCodeRequired\":true,\"links\":{},\"spacesAlpha\":true,\"vlpds\":{\"spaces\":true}}"
+			},
+			"/": {
+				"status": 200,
+				"headers": {
+					"content-type": "text/html; charset=utf-8"
+				},
+				"body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <meta name=\"referrer\" content=\"no-referrer\" />\n    <meta name=\"color-scheme\" content=\"light dark\" />\n    <link rel=\"preload\" href=\"/fonts/schibsted-grotesk.woff2\" as=\"font\" type=\"font/woff2\" crossorigin />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <link rel=\"stylesheet\" href=\"/brand/brand.css?v=f2819854e69cbbfa\" />\n    <script type=\"application/json\" id=\"vlpds-brand\">{\"label\":\"vlpds.jazco.dev\",\"links\":[{\"label\":\"Home\",\"url\":\"https://vlpds.jazco.dev\"}],\"logo\":null,\"name\":\"vlpds.jazco.dev\"}</script>\n    <title>vlpds.jazco.dev</title>\n    <meta name=\"description\" content=\"vlpds.jazco.dev is a personal data server for the AT Protocol: Bluesky accounts whose posts, likes and follows live here as signed repositories. Sign in, create an account, or move an existing Bluesky account here.\" />\n    <link rel=\"canonical\" href=\"https://vlpds.jazco.dev/\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"vlpds.jazco.dev\" />\n    <meta property=\"og:title\" content=\"vlpds.jazco.dev\" />\n    <meta property=\"og:description\" content=\"vlpds.jazco.dev is a personal data server for the AT Protocol: Bluesky accounts whose posts, likes and follows live here as signed repositories. Sign in, create an account, or move an existing Bluesky account here.\" />\n    <meta property=\"og:url\" content=\"https://vlpds.jazco.dev/\" />\n    <meta property=\"og:image\" content=\"https://vlpds.jazco.dev/og/site-30e3a6f5a6.png\" />\n    <meta property=\"og:image:type\" content=\"image/png\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:image:alt\" content=\"vlpds: a personal data server for the AT Protocol\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:image\" content=\"https://vlpds.jazco.dev/og/site-30e3a6f5a6.png\" />\n    <meta name=\"twitter:image:alt\" content=\"vlpds: a personal data server for the AT Protocol\" />\n    <meta name=\"twitter:title\" content=\"vlpds.jazco.dev\" />\n    <meta name=\"twitter:description\" content=\"vlpds.jazco.dev is a personal data server for the AT Protocol: Bluesky accounts whose posts, likes and follows live here as signed repositories. Sign in, create an account, or move an existing Bluesky account here.\" />\n    <script type=\"module\" crossorigin src=\"/assets/index-10jtrhLB.js\"></script>\n    <link rel=\"stylesheet\" crossorigin href=\"/assets/index-DoC269z5.css\">\n  </head>\n  <body>\n    <div id=\"root\"></div>\n  </body>\n</html>\n"
+			}
+		}
+	},
+	{
+		"case": "clojure-unnamed",
+		"host": "rocksky.social",
+		"responses": {
+			"/xrpc/_health": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"version\":\"0.1.0\"}"
+			},
+			"/xrpc/com.atproto.server.describeServer": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"did\":\"did:web:rocksky.social\",\"turnstile\":{\"siteKey\":\"0x4AAAAAAF9-eCfDRaC3Mv1i\",\"action\":\"signup\"},\"availableUserDomains\":[\".rocksky.social\"],\"blobUploadLimit\":5242880,\"inviteCodeRequired\":false}"
+			},
+			"/": {
+				"status": 200,
+				"headers": {
+					"content-type": "text/plain; charset=utf-8"
+				},
+				"body": "         __                         __\n        /\\ \\__                     /\\ \\__\n    __  \\ \\ ,_\\  _____   _ __   ___\\ \\ ,_\\   ___\n  /'__'\\ \\ \\ \\/ /\\ '__'\\/\\''__\\/ __'\\ \\ \\/  / __'\\\n /\\ \\L\\.\\_\\ \\ \\_\\ \\ \\L\\ \\ \\ \\//\\ \\L\\ \\ \\ \\_/\\ \\L\\ \\\n \\ \\__/.\\_\\\\ \\__\\\\ \\ ,__/\\ \\_\\\\ \\____/\\ \\__\\ \\____/\n  \\/__/\\/_/ \\/__/ \\ \\ \\/  \\/_/ \\/___/  \\/__/\\/___/\n                   \\ \\_\\\n                    \\/_/\n\n\nThis is an AT Protocol Personal Data Server (aka, an atproto PDS)\n\nMost API routes are under /xrpc/\n\nDocs: https://atoll-docs.tsirysndr.deno.net\n"
+			}
+		}
+	},
+	{
+		"case": "clojure-named",
+		"host": "orangepi-zero-3w.rocksky.social",
+		"responses": {
+			"/xrpc/_health": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json; charset=utf-8",
+					"server": "cloudflare"
+				},
+				"body": "{\"version\":\"clojure-pds v0.1.0-dev\"}"
+			},
+			"/xrpc/com.atproto.server.describeServer": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json; charset=utf-8",
+					"server": "cloudflare"
+				},
+				"body": "{\"did\":\"did:web:orangepi-zero-3w.rocksky.social\",\"inviteCodeRequired\":false,\"blobUploadLimit\":5242880,\"availableUserDomains\":[\".rocksky.social\"],\"turnstile\":{\"siteKey\":\"0x4AAAAAAF9-eCfDRaC3Mv1i\",\"action\":\"signup\"}}"
+			},
+			"/": {
+				"status": 200,
+				"headers": {
+					"content-type": "text/plain; charset=utf-8",
+					"server": "cloudflare"
+				},
+				"body": "         __                         __\n        /\\ \\__                     /\\ \\__\n    __  \\ \\ ,_\\  _____   _ __   ___\\ \\ ,_\\   ___\n  /'__'\\ \\ \\ \\/ /\\ '__'\\/\\''__\\/ __'\\ \\ \\/  / __'\\\n /\\ \\L\\.\\_\\ \\ \\_\\ \\ \\L\\ \\ \\ \\//\\ \\L\\ \\ \\ \\_/\\ \\L\\ \\\n \\ \\__/.\\_\\\\ \\__\\\\ \\ ,__/\\ \\_\\\\ \\____/\\ \\__\\ \\____/\n  \\/__/\\/_/ \\/__/ \\ \\ \\/  \\/_/ \\/___/  \\/__/\\/___/\n                   \\ \\_\\\n                    \\/_/\n\n\nThis is an AT Protocol Personal Data Server (aka, an atproto PDS)\n\nMost API routes are under /xrpc/\n\nDocs: https://clojure-pds.tsirysndr.deno.net\nCode: https://github.com/tsirysndr/clojure-pds\n"
+			}
+		}
+	},
+	{
+		"case": "custos",
+		"host": "ezpds-staging.up.railway.app",
+		"responses": {
+			"/xrpc/_health": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json",
+					"server": "railway-hikari"
+				},
+				"body": "{\"version\":\"custos v0.20.1\",\"db\":\"ok\"}"
+			},
+			"/xrpc/com.atproto.server.describeServer": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json",
+					"server": "railway-hikari"
+				},
+				"body": "{\"did\":\"did:web:ezpds-staging.up.railway.app\",\"availableUserDomains\":[\"ezpds-staging.up.railway.app\"],\"inviteCodeRequired\":true,\"phoneVerificationRequired\":false,\"custos\":{\"version\":\"0.20.1\",\"capabilities\":[\"createCeremony\",\"escrow\",\"sovereignSessions\",\"agents\",\"walletConsent\",\"optionalPassword\",\"walletAccountDelete\",\"didWebHosting\",\"appPasswordPersonalDetails\",\"spaces\",\"waitlist\"]}}"
+			},
+			"/": {
+				"status": 200,
+				"headers": {
+					"content-type": "text/html; charset=utf-8",
+					"server": "railway-hikari"
+				},
+				"body": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <meta name=\"color-scheme\" content=\"light dark\" />\n  <meta name=\"theme-color\" content=\"#ffffff\" media=\"(prefers-color-scheme: light)\" />\n  <meta name=\"theme-color\" content=\"#16100c\" media=\"(prefers-color-scheme: dark)\" />\n  <title>ezpds-staging.up.railway.app \u2014 a Custos personal data server</title>\n  <meta name=\"description\" content=\"This is a Custos personal data server on the AT Protocol. Accounts here are created and defended with the Obsign identity wallet; their owners, not this server, hold the keys that control them.\" />\n  <link\n    rel=\"icon\"\n    href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23262b36'/%3E%3Cpath d='M6.89 8.63 11.02 12 6.89 15.38' fill='none' stroke='%23d4a844' stroke-width='2.53' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='13.69' y='15.05' width='4.69' height='1.59' rx='0.8' fill='%23d3d7db'/%3E%3C/svg%3E\"\n  />\n  <style>\n    /* Visual system: \"The Sealed Credential\" (see DESIGN.md), matching the OAuth\n       consent page. Brand fonts come from this server's own /static/fonts route \u2014\n       no third-party CDN.\n\n       Two appearances, one token set: `color-scheme: light dark` follows the\n       viewer's system setting and every color is a light-dark() pair forked\n       verbatim from apps/identity-wallet/src/lib/styles/tokens.css. Light is\n       archival paper; dark is the archive at night \u2014 the same warm ink hue\n       carried into a near-black ground, never a cold blue-black. The Custos\n       mark (see .mark) is a physical object, so its colours stay put at night\n       (the Same-Seal Rule); aubergine lifts to lavender so links hold AAA\n       on the dark ground; status pairs invert; raised surfaces step lighter in\n       dark (the Inverted-Elevation Rule). Every text pairing is verified \u22657:1\n       body/status, \u22654.5:1 labels in both appearances (DESIGN.md \u00a72). */\n    @font-face{font-family:'Public Sans';font-style:normal;font-weight:400;font-display:swap;src:url('/static/fonts/PublicSans-Regular.woff2') format('woff2')}\n    @font-face{font-family:'Public Sans';font-style:normal;font-weight:600;font-display:swap;src:url('/static/fonts/PublicSans-SemiBold.woff2') format('woff2')}\n    @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url('/static/fonts/JetBrainsMono-Regular.woff2') format('woff2')}\n    @font-face{font-family:'Libre Caslon Display';font-style:normal;font-weight:400;font-display:swap;src:url('/static/fonts/LibreCaslonDisplay-Regular.ttf') format('truetype')}\n    :root{\n      color-scheme: light dark;\n      --serif:'Libre Caslon Display',Georgia,serif;\n      --sans:'Public Sans',system-ui,-apple-system,sans-serif;\n      --mono:'JetBrains Mono',ui-monospace,monospace;\n      --aubergine:light-dark(oklch(0.34 0.10 330), o"
+			}
+		}
+	},
+	{
+		"case": "krisware",
+		"host": "kissingbuddies.kralsei.stream",
+		"responses": {
+			"/xrpc/_health": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json; charset=utf-8",
+					"x-powered-by": "Express",
+					"server": "cloudflare"
+				},
+				"body": "{\"version\":\"krisware 0.0.2-deltarune-tomorrow\",\"spacesMigration\":{\"publisher\":\"idle\",\"total\":2,\"storesMigrated\":2,\"keysPublished\":2,\"unpublishable\":0,\"deactivated\":0,\"failing\":0,\"sweepFailing\":0}}"
+			},
+			"/xrpc/com.atproto.server.describeServer": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json; charset=utf-8",
+					"x-powered-by": "Express",
+					"server": "cloudflare"
+				},
+				"body": "{\"did\":\"did:web:kissingbuddies.kralsei.stream\",\"availableUserDomains\":[\".kralsei.stream\"],\"inviteCodeRequired\":true,\"blobUploadLimit\":5368709120,\"links\":{\"privacyPolicy\":\"https://tenna.party/about/privacy\",\"termsOfService\":\"https://tenna.party/about/tos\"},\"contact\":{\"email\":\"flowery@hehitsmy.jarona\",\"sms\":\"+18888582569\"},\"phoneVerificationRequired\":true}"
+			},
+			"/": {
+				"status": 200,
+				"headers": {
+					"content-type": "text/html;charset=utf-8",
+					"x-powered-by": "Express",
+					"server": "cloudflare"
+				},
+				"body": "<!DOCTYPE html><html lang=\"en\"><!-- i hate my life, i'm basically just forced to live a life of lies and bullshit, they punished me by making me live as a male in latvian --><head><meta charset=\"utf-8\"><link rel=\"icon\" type=\"image/gif\" href=\"/favicon.gif\"><meta name=\"viewport\" content=\"width=device-width\"><title>Krisware</title><link rel=\"stylesheet\" href=\"/_astro/index.D-95CBDi.css\"></head><body class=\"m-0 bg-[#1e1e2e] text-[#cdd6f4] font-deltarune text-xl\"><div class=\"fixed flex w-screen h-screen justify-center items-center\"><!-- <div style=\"flex gap-2\">\n\t\t\t\t<img\n\t\t\t\tclass=\"block [image-rendering:pixelated] scale-90\"\n\t\t\t\tsrc=\"/dr/Ralsei_overworld_splat_hatless.png\"\n\t\t\t\twidth=\"188\"\n\t\t\t\theight=\"1201\"\n\t\t\t\talt=\"\"\n\t\t\t\t/>\n\t\t\t</div> --><div style=\"flex gap-2\"><img class=\"block [image-rendering:pixelated] scale-200\" src=\"/dr/kissing.gif\" width=\"140\" height=\"120\" alt=\"\"><!-- i wanna be them so badly but idk where to start --></div></div><div class=\"fixed bottom-8 w-screen flex justify-center\"><div class=\"space-y-4\"><p class=\"flex justify-center text-2xl text-[#f5c2e7]\"><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><script>(function(){function e(t){\"@babel/helpers - typeof\";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getA"
+			}
+		}
+	},
+	{
+		"case": "atcr",
+		"host": "hold.hexlab.foo",
+		"responses": {
+			"/xrpc/_health": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"version\":\"0.4.999\"}\n"
+			},
+			"/xrpc/com.atproto.server.describeServer": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"availableUserDomains\":[\".hold.hexlab.foo\"],\"did\":\"did:web:hold.hexlab.foo\",\"inviteCodeRequired\":true}\n"
+			},
+			"/": {
+				"status": 200,
+				"headers": {
+					"content-type": "text/plain"
+				},
+				"body": "This is a hold server. More info at https://atcr.io"
+			}
+		}
+	},
+	{
+		"case": "rx-sns",
+		"host": "pds1.rx-sns.net",
+		"responses": {
+			"/xrpc/_health": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json; charset=utf-8",
+					"server": "cloudflare"
+				},
+				"body": "{\"version\":\"0.1.0\"}"
+			},
+			"/xrpc/com.atproto.server.describeServer": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json; charset=utf-8",
+					"server": "cloudflare"
+				},
+				"body": "{\"did\":\"did:web:pds1.rx-sns.net\",\"availableUserDomains\":[\".rx-sns.net\"],\"inviteCodeRequired\":true,\"phoneVerificationRequired\":false,\"links\":{},\"contact\":{\"email\":\"info@rx-sns.net\"}}"
+			},
+			"/": {
+				"status": 200,
+				"headers": {
+					"content-type": "text/plain",
+					"server": "cloudflare"
+				},
+				"body": "This is an AT Protocol Personal Data Server (aka, an atproto PDS)\n\nPdsId: pds1\n"
+			}
+		}
+	},
+	{
+		"case": "tidepool",
+		"host": "tdpl.io",
+		"responses": {
+			"/xrpc/_health": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"version\":\"tidepool 0.1\"}\n"
+			},
+			"/xrpc/com.atproto.server.describeServer": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"availableUserDomains\":[\".tdpl.io\"],\"did\":\"did:web:tdpl.io\",\"inviteCodeRequired\":true}\n"
+			},
+			"/": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/activity+json"
+				},
+				"body": "{\"@context\":[\"https://www.w3.org/ns/activitystreams\",\"https://w3id.org/security/v1\"],\"id\":\"https://tdpl.io/\",\"inbox\":\"https://tdpl.io/inbox\",\"name\":\"Tidepool bridge\",\"outbox\":\"https://tdpl.io/outbox\",\"preferredUsername\":\"tdpl.io\",\"publicKey\":{\"id\":\"https://tdpl.io/#main-key\",\"owner\":\"https://tdpl.io/\",\"publicKeyPem\":\"-----BEGIN PUBLIC KEY-----\\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxewQTn2q0ckbgF4uWybv\\ngzW0V0C5lZjA+Fg4sW35vaA/RKF0zPPd8PQ7/TDseW58/onoswqGPsl71QFEZSY4\\n8ARSQMyLy39evXILbi4XjT8NAbhxEnTJ1qmLdq79rSTLQdApeaY4/WPzLRUY77B2\\nlQc6HC7ZN6N6rSnjwjkJ9CCmUV0eKE8vUSKVWSievo3ywJDxe4OKoNpmeqeg/dah\\nywAPdtcf0G2QXcE4d1HYH9vypNINvi2f2PxmsGygWmMgF/9t+pAAjUb98YDjwmjI\\njoBGqA/2i24fmGPFoJRfQeTvt2l7xtiBSu2PXSk5kxx3+HQnbRec4UxwJF2Xoghw\\nFQIDAQAB\\n-----END PUBLIC KEY-----\\n\"},\"published\":\"2026-07-13T06:55:53Z\",\"summary\":\"Bridges threadiverse communities into atproto. https://tdpl.io\",\"type\":\"Application\"}"
+			}
+		}
+	},
+	{
+		"case": "streamplace",
+		"host": "fairway.iameli.link",
+		"responses": {
+			"/xrpc/_health": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"version\":\"streamplace v0.13.5-c9117bfe\"}\n"
+			},
+			"/xrpc/com.atproto.server.describeServer": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"availableUserDomains\":[\".fairway.iameli.link\"],\"did\":\"did:web:fairway.iameli.link\",\"inviteCodeRequired\":true}\n"
+			},
+			"/": {
+				"status": 200,
+				"headers": {
+					"content-type": "text/html"
+				},
+				"body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta httpEquiv=\"X-UA-Compatible\" content=\"IE=edge\" />\n    <meta\n      name=\"viewport\"\n      content=\"width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover\"\n    />\n    <link rel=\"icon\" href=\"/favicon.png\" />\n    <link\n      rel=\"icon\"\n      href=\"/favicon.png?scheme=light\"\n      media=\"(prefers-color-scheme: light)\"\n    />\n    <link\n      rel=\"icon\"\n      href=\"/favicon.png?scheme=dark\"\n      media=\"(prefers-color-scheme: dark)\"\n    />\n    <meta name=\"apple-itunes-app\" content=\"app-id=6535653195\" />\n    <title>Streamplace</title>\n    <meta\n      name=\"description\"\n      content=\"The video layer for everything. Live video on the open web, built on the AT Protocol.\"\n    />\n\n    <!-- Open Graph / link previews -->\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"Streamplace\" />\n    <meta\n      property=\"og:title\"\n      content=\"Streamplace \u2014 the video layer for everything\"\n    />\n    <meta\n      property=\"og:description\"\n      content=\"Live video on the open web, built on the AT Protocol.\"\n    />\n    <meta property=\"og:image\" content=\"/linkbanner.png\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta\n      property=\"og:image:alt\"\n      content=\"Streamplace \u2014 the video layer for everything\"\n    />\n\n    <!-- Twitter -->\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta\n      name=\"twitter:title\"\n      content=\"Streamplace \u2014 the video layer for everything\"\n    />\n    <meta\n      name=\"twitter:description\"\n      content=\"Live video on the open web, built on the AT Protocol.\"\n    />\n    <meta name=\"twitter:image\" content=\"/linkbanner.png\" />\n    <style id=\"expo-reset\">\n      html,\n      body {\n        height: 100%;\n      }\n      body {\n        overflow: hidden;\n      }\n      #root {\n        display: flex;\n        height: 100%;\n        flex: 1;\n      }\n    </style>\n    <style>\n      html,\n      body {\n        /* surfaces.dark[0] \u2014 the app's base surface. The web nav container is\n           transparent (for OBS sourcing), so header/content scenes fall through\n           to the body; matching surface0 keeps them consistent with the\n           sidebar, which paints its own surface0 fill. The root element too:\n           mobile browsers paint it behind their bars and in overscroll. */\n        background-color: #0a0a0b;\n      }\n    </style>\n  </head>\n\n  <body>\n    <noscript> You need to enable JavaScript to run this app. </noscript>\n    <div id=\"root\"></div>\n  <script src=\"/js/app/src/entrypoint.tsx.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable\" defer></script></body>\n</html>\n"
+			}
+		}
+	},
+	{
+		"case": "socialweb",
+		"host": "did-key-zq3shtw3fksxbgfe8ow8kzsrruwqnmqgfcpr4uudz6hqckgf2.xrpc.fedproxy.com",
+		"responses": {
+			"/xrpc/_health": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"version\":\"socialweb-pds\"}"
+			},
+			"/xrpc/com.atproto.server.describeServer": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"did\":\"did:web:did-key-zq3shtw3fksxbgfe8ow8kzsrruwqnmqgfcpr4uudz6hqckgf2.xrpc.fedproxy.com\",\"availableUserDomains\":[\"did-key-zq3shtw3fksxbgfe8ow8kzsrruwqnmqgfcpr4uudz6hqckgf2.xrpc.fedproxy.com\"],\"inviteCodeRequired\":true,\"phoneVerificationRequired\":false}"
+			},
+			"/": {
+				"status": 404,
+				"headers": {
+					"content-type": "text/plain; charset=utf-8"
+				},
+				"body": "404 page not found\n"
+			}
+		}
+	},
+	{
+		"case": "gsv",
+		"host": "pds.ship.space",
+		"responses": {
+			"/xrpc/_health": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json",
+					"server": "cloudflare"
+				},
+				"body": "{\"version\":\"gsv-pds\"}"
+			},
+			"/xrpc/com.atproto.server.describeServer": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json",
+					"server": "cloudflare"
+				},
+				"body": "{\"did\":\"did:web:pds.ship.space\",\"availableUserDomains\":[],\"inviteCodeRequired\":true,\"links\":{\"privacyPolicy\":\"https://ship.space/privacy/\",\"termsOfService\":\"https://ship.space/terms/\"},\"contact\":{\"email\":\"support@humansandmachin.es\"}}"
+			},
+			"/": {
+				"status": 404,
+				"headers": {
+					"content-type": "application/json",
+					"server": "cloudflare"
+				},
+				"body": "{\"error\":\"NotFound\",\"message\":\"Not found\"}"
+			}
+		}
+	},
+	{
+		"case": "didbot",
+		"host": "pds.did.bot",
+		"responses": {
+			"/xrpc/_health": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"version\":\"38ba015527bc\"}"
+			},
+			"/xrpc/com.atproto.server.describeServer": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"did\":\"did:web:pds.did.bot\",\"availableUserDomains\":[\".pds.did.bot\",\".test.pds.did.bot\"]}"
+			},
+			"/": {
+				"status": 200,
+				"headers": {
+					"content-type": "text/html; charset=utf-8"
+				},
+				"body": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n  <title>pds.did.bot</title>\n  <link rel=\"stylesheet\" href=\"/dashboard/dashboard.css\" />\n</head>\n<body data-claim=\"claimed\">\n  <canvas id=\"field\" aria-hidden=\"true\"></canvas>\n  <header class=\"col\">\n    <h1>pds.did.bot</h1>\n    <p class=\"signin-note\">An atproto personal data server running didbot. Its accounts are AI agents, each a <code>did:web</code> one label under a zone below.</p>\n    <p class=\"signin-note\">The operator named below runs this server and answers for it.</p>\n  </header>\n  <main>\n    <section class=\"readout\" id=\"operator\" aria-labelledby=\"operator-title\">\n      <h2 id=\"operator-title\">operator</h2>\n      <div class=\"panel-body\"><dl>\n        <dt>handle</dt><dd>@permadeath.com</dd>\n        <dt>did</dt><dd>did:plc:nlzmjyfv6loqtxyzvdcznwgf</dd>\n      </dl></div>\n    </section>\n    <section class=\"readout\" id=\"server\" aria-labelledby=\"server-title\">\n      <h2 id=\"server-title\">server</h2>\n      <div class=\"panel-body\"><dl>\n        <dt>hostname</dt><dd>pds.did.bot</dd>\n        <dt>did</dt><dd>did:web:pds.did.bot</dd>\n        <dt>zones</dt><dd>.pds.did.bot</dd><dd>.test.pds.did.bot</dd>\n        <dt>state</dt><dd>claimed</dd>\n      </dl></div>\n    </section>\n    <section class=\"readout\" id=\"links\" aria-labelledby=\"links-title\">\n      <h2 id=\"links-title\">links</h2>\n      <div class=\"panel-body\"><ul>\n        <li><a href=\"/health\">/health</a></li>\n        <li><a class=\"signin\" href=\"/dashboard/login\">Sign in as operator</a></li>\n        <li><a href=\"https://did.bot\">https://did.bot</a>: what didbot is</li>\n        <li><a href=\"https://tangled.org/permadeath.com/didbot\">https://tangled.org/permadeath.com/didbot</a>: its source</li>\n      </ul></div>\n    </section>\n  </main>\n  <script src=\"/dashboard/field.js\" type=\"module\"></script>\n</body>\n</html>\n"
+			}
+		}
+	},
+	{
+		"case": "concrnt",
+		"host": "denken.concrnt.net",
+		"responses": {
+			"/xrpc/_health": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"version\":\"concrnt-atproto-bridge v0.0.4\"}\n"
+			},
+			"/xrpc/com.atproto.server.describeServer": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"availableUserDomains\":[],\"did\":\"did:web:denken.concrnt.net\",\"inviteCodeRequired\":true}\n"
+			},
+			"/": {
+				"status": 200,
+				"headers": {
+					"content-type": "text/html",
+					"server": "nginx/1.31.9"
+				},
+				"body": "<!doctype html>\n<!--\n    ______                            __\n   / ____/___  ____  ______________  / /_\n  / /   / __ \\/ __ \\/ ___/ ___/ __ \\/ __/\n / /___/ /_/ / / / / /__/ /  / / / / /_ \n \\____/\\____/_/ /_/\\___/_/  /_/ /_/\\__/\n\n You can contribute ;)\n https://github.com/concrnt/world-app\n-->\n<html>\n    <head>\n        <meta charset=\"UTF-8\" />\n        <title>Concrnt</title>\n        <link rel=\"icon\" type=\"image/icon\" href=\"/favicon.ico\" />\n        <link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\" />\n        <meta name=\"theme-color\" content=\"#0476d9\" />\n        <meta\n            name=\"viewport\"\n            content=\"viewport-fit=cover, width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\"\n        />\n        <meta property=\"og:title\" content=\"Concrnt | \u30b3\u30f3\u30ab\u30ec\u30f3\u30c8\" />\n        <meta\n            property=\"og:description\"\n            content=\"Concrnt\u306f\u3042\u306a\u305f\u306e\u4e16\u754c\u3092\u3061\u3087\u3063\u3068\u3060\u3051\u3088\u308a\u8c4a\u304b\u306b\u3059\u308b\u3001\u65b0\u3057\u3044\u6642\u4ee3\u306eSNS\u3067\u3059\"\n        />\n        <meta property=\"og:type\" content=\"website\" />\n        <meta property=\"og:url\" content=\"https://concrnt.world/\" />\n        <meta property=\"og:image\" content=\"https://concrnt.world/concrnt.png\" />\n        <!-- Google tag (gtag.js) -->\n        <script async src=\"https://www.googletagmanager.com/gtag/js?id=G-Y4V0V7XYWX\"></script>\n        <script>\n            window.dataLayer = window.dataLayer || []\n            function gtag() {\n                dataLayer.push(arguments)\n            }\n            gtag('js', new Date())\n\n            // SPA\u306e\u305f\u3081page_view\u306f\u81ea\u52d5\u9001\u4fe1\u305b\u305a\u3001\u30eb\u30fc\u30c8\u5909\u66f4\u6642\u306bGA4Provider\u304b\u3089\u9001\u308b\n            gtag('config', 'G-Y4V0V7XYWX', {\n                send_page_view: false\n            })\n        </script>\n      <script type=\"module\" crossorigin src=\"/assets/index-qOVcW_0e.js\"></script>\n      <link rel=\"stylesheet\" crossorigin href=\"/assets/index-o9cIJ9Uo.css\">\n    <link rel=\"manifest\" href=\"/manifest.webmanifest\"></head>\n    <body>\n        <div id=\"root\"></div>\n    </body>\n</html>\n"
+			}
+		}
+	},
+	{
+		"case": "pegasus",
+		"host": "pds.futur.blue",
+		"responses": {
+			"/xrpc/_health": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json",
+					"server": "cloudflare"
+				},
+				"body": "{\"version\":\"pegasus 95bb2c2\"}"
+			},
+			"/xrpc/com.atproto.server.describeServer": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json",
+					"server": "cloudflare"
+				},
+				"body": "{\"did\":\"did:web:pds.futur.blue\",\"availableUserDomains\":[\".pds.futur.blue\"],\"inviteCodeRequired\":true,\"links\":{},\"contact\":{}}"
+			},
+			"/": {
+				"status": 200,
+				"headers": {
+					"content-type": "text/html",
+					"server": "cloudflare"
+				},
+				"body": "<!DOCTYPE html><html lang=\"en\"><head><link rel=\"modulepreload\" fetchPriority=\"low\" href=\"/public/client.js?v=65b684829bd9\" /><meta charset=\"utf-8\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /><link rel=\"preload\" href=\"/public/fonts/FragmentLight.woff2\" as=\"font\" type=\"font/woff2\" crossorigin=\"anonymous\" /><link rel=\"preload\" href=\"/public/fonts/FragmentRegular.woff2\" as=\"font\" type=\"font/woff2\" crossorigin=\"anonymous\" /><link rel=\"preload\" href=\"https://fonts.gstatic.com/s/geist/v4/gyByhwUxId8gMEwcGFWNOITd.woff2\" as=\"font\" type=\"font/woff2\" crossorigin=\"anonymous\" /><link rel=\"stylesheet\" href=\"/public/index.css\" /><title>Pegasus</title><link rel=\"icon\" type=\"image/x-icon\" href=\"/public/favicon.ico\" /></head><body class=\"bg-feather-100 font-sans font-normal text-base tracking-normal\"><div class=\"flex justify-center min-h-screen box-border pb-16\" id=\"root\"><main class=\"my-auto text-mist-100\"><pre class=\"text-mana-100\">\t\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800     \u2880\u28e0\u28f4\u2846\u2800\u2800\u2800\u2800\u2800\u2800\n\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2880\u28c0\u28c0\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2880\u28c0\u28c0\u28e4\u28e4\u28f6\u28f6\u283f\u283f\u289b\u285b\u2809\u2800\u2800\u2800\u2800\u2800\u2800\u2800\n\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u28c0\u28e4\u28e4\u28e4\u28f4\u28f6\u28ff\u28bb\u28ff\u28ff\u28f6\u28f6\u28e2\u28c6\u2800\u2800\u2800\u28c0\u28c0\u28e4\u28e4\u28f6\u28f6\u28fe\u28ff\u287f\u283f\u28db\u28db\u28ed\u28f5\u28f6\u283e\u289f\u280b\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\n\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u28bf\u28e7\u28fe\u28ff\u285f\u28fb\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ed\u28ed\u28a0\u28fe\u28ff\u28ef\u28ed\u28e4\u286c\u28e9\u28ed\u28fd\u2876\u283f\u289f\u28db\u28ef\u28ed\u2876\u28f6\u285b\u280b\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\n\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2808\u281b\u280b\u2809\u2801\u283f\u28ff\u287f\u28ff\u28ff\u28ff\u28ff\u28ff\u28ef\u2844\u28ff\u28ff\u28ff\u28ff\u285f\u2803\u2808\u2831\u2836\u283e\u281b\u288b\u28ed\u28ff\u2836\u28df\u285b\u2801\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\n\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u28e0\u281e\u28e1\u28fe\u28ff\u28ff\u28ff\u28ff\u28df\u2853\u28a0\u28fe\u28ff\u283f\u28db\u28db\u285b\u28df\u28db\u28db\u285b\u28b6\u28f6\u28f6\u28f6\u28f6\u28f6\u28e5\u28e4\u28e4\u28e4\u28e4\u28c4\u28c0\u28c0\u28c0\u28c0\u2800\u2800\u2800\n\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u28e0\u285e\u2801\u28f4\u28ff\u28ff\u28ff\u28ff\u28ff\u287f\u282f\u2881\u28ff\u289f\u28f4\u28ff\u28ff\u287f\u28b3\u28ff\u28ff\u28ff\u280f\u2830\u2836\u2836\u28be\u28fd\u28ed\u28ed\u28ed\u28d9\u28db\u28db\u28db\u28db\u285b\u283f\u283f\u283f\u283f\u280b\n\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2880\u28fe\u285f\u2880\u28fe\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u280b\u28fe\u285f\u28fc\u28ff\u28ff\u289f\u28f4\u28ff\u287f\u288f\u28c0\u28d9\u28db\u28db\u28db\u2873\u2836\u2836\u2836\u28f6\u28ed\u28ed\u28ed\u28ed\u28ed\u28dd\u281b\u280b\u2800\u2800\u2800\n\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u28ff\u287f\u2800\u28fc\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u281f\u28c2\u28fc\u285f\u28f1\u28ff\u28ff\u288f\u28fc\u28ff\u28ff\u2801\u282c\u28ed\u28d9\u28db\u28db\u28db\u28db\u281b\u283f\u283f\u283f\u2836\u2836\u2836\u2836\u2806\u2800\u2800\u2800\u2800\u2800\u2800\n\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2838\u281f\u2881\u28e4\u28fe\u28ff\u28ff\u28ff\u28f7\u28f6\u28f6\u28fe\u28df\u28eb\u28fe\u28ff\u28ff\u284f\u28fe\u28ff\u28ff\u2845\u28b6\u28f6\u28e6\u28e4\u28e4\u28ec\u28ed\u28ed\u28c9\u281b\u281b\u281b\u2812\u2802\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\n\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u28e0\u28fe\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u287f\u283f\u281f\u281b\u2831\u28ff\u28db\u28cb\u28e4\u28f4\u28f6\u28f6\u28e6\u28ed\u2849\u2809\u2809\u2809\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\n\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2880\u28e4\u28c4\u2840\u2800\u2800\u28b0\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28f6\u28c4\u2840\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\n\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u283b\u283f\u283f\u28ff\u287f\u2836\u281c\u28bf\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28c7\u28bb\u28ff\u283f\u28bf\u28f6\u28f6\u28e6\u28e4\u28c0\u28c0\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\n\u2800\u2800\u2800\u2800\u2800\u2800\u28fc\u28ff\u28ff\u28ff\u28f6\u28f6\u28f6\u28ff\u28f7\u28f6\u28fe\u28ff\u28ff\u28ff\u283f\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28b8\u28ff\u2800\u2800\u2809\u28bf\u28ff\u28ff\u28ff\u28ff\u28ff\u28f7\u28e6\u28c4\u2800\u2800\u2800\u2800\n\u2800\u2800\u2800\u2800\u2880\u28fc\u281f\u2809\u2800\u28b8\u28ff\u281b\u281b\u281b\u283f\u283f\u28bf\u28ff\u281f\u28e0\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ef\u2859\u28bb\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u284e\u28ff\u2847\u2800\u2800\u2800\u2819\u2809\u283b\u28ff\u28ff\u28ff\u28ff\u28ff\u28f7\u2844\u2800\u2800\n\u2800\u2800\u2800\u28e0\u28ff\u280f\u2800\u2800\u2800\u2818\u28ff\u28e7\u2840\u2800\u2800\u2800\u2800\u2800\u2800\u2808\u2809\u2819\u281b\u283b\u283f\u283f\u283f\u281b\u281b\u281b\u2809\u2809\u2809\u2801\u2800\u2800\u283b\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28c7\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2839\u28ff\u28ff\u28ff\u28ff\u2877\u2800\u2800\n\u2800\u2880\u28fe\u287f\u2801\u2800\u2800\u2800\u2800\u2800\u2808\u283b\u28bf\u28f6\u2844\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2808\u283b\u28ff\u28ff\u28ff\u28ff\u28ff\u28ff\u28fc\u28f6\u2800\u2800\u2800\u2800\u2800\u2800\u281b\u283f\u283f\u281f\ufffd"
+			}
+		}
+	},
+	{
+		"case": "robby",
+		"host": "pds.vrypan.net",
+		"responses": {
+			"/xrpc/_health": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json",
+					"server": "cloudflare"
+				},
+				"body": "{\"version\":\"robby/v0.4.0\"}\n"
+			},
+			"/xrpc/com.atproto.server.describeServer": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json",
+					"server": "cloudflare"
+				},
+				"body": "{\"availableUserDomains\":[],\"contact\":{},\"did\":\"did:web:pds.vrypan.net\",\"inviteCodeRequired\":false,\"links\":{},\"phoneVerificationReq\":false}\n"
+			},
+			"/": {
+				"status": 404,
+				"headers": {
+					"content-type": "text/plain; charset=utf-8",
+					"server": "cloudflare"
+				},
+				"body": "404 page not found\n"
+			}
+		}
+	},
+	{
+		"case": "unreachable",
+		"host": "clouve.net",
+		"responses": {
+			"/xrpc/_health": null,
+			"/xrpc/com.atproto.server.describeServer": null,
+			"/": null
+		}
+	},
+	{
+		"case": "pdsjs",
+		"host": "pds.hats.health",
+		"responses": {
+			"/xrpc/_health": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json",
+					"server": "cloudflare"
+				},
+				"body": "{\"version\":\"2.5.2\"}"
+			},
+			"/xrpc/com.atproto.server.describeServer": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json",
+					"server": "cloudflare"
+				},
+				"body": "{\"did\":\"did:plc:uvvhtareovj2oaregs7vsibv\",\"availableUserDomains\":[\".pds.hats.health\"],\"inviteCodeRequired\":false,\"phoneVerificationRequired\":false,\"links\":{},\"contact\":{}}"
+			},
+			"/": {
+				"status": 200,
+				"headers": {
+					"content-type": "text/plain; charset=utf-8",
+					"server": "cloudflare"
+				},
+				"body": "\n \u2588\u2588\u2588\u2588\u2588\u2588\u2557  \u2588\u2588\u2588\u2588\u2588\u2588\u2557  \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557          \u2588\u2588\u2557 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557\n \u2588\u2588\u2554\u2550\u2550\u2588\u2588\u2557 \u2588\u2588\u2554\u2550\u2550\u2588\u2588\u2557 \u2588\u2588\u2554\u2550\u2550\u2550\u2550\u255d          \u2588\u2588\u2551 \u2588\u2588\u2554\u2550\u2550\u2550\u2550\u255d\n \u2588\u2588\u2588\u2588\u2588\u2588\u2554\u255d \u2588\u2588\u2551  \u2588\u2588\u2551 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557          \u2588\u2588\u2551 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557\n \u2588\u2588\u2554\u2550\u2550\u2550\u255d  \u2588\u2588\u2551  \u2588\u2588\u2551 \u255a\u2550\u2550\u2550\u2550\u2588\u2588\u2551     \u2588\u2588   \u2588\u2588\u2551 \u255a\u2550\u2550\u2550\u2550\u2588\u2588\u2551\n \u2588\u2588\u2551      \u2588\u2588\u2588\u2588\u2588\u2588\u2554\u255d \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2551 \u2588\u2588\u2557 \u255a\u2588\u2588\u2588\u2588\u2588\u2554\u255d \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2551\n \u255a\u2550\u255d      \u255a\u2550\u2550\u2550\u2550\u2550\u255d  \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u255d \u255a\u2550\u255d  \u255a\u2550\u2550\u2550\u2550\u255d  \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n ATProto PDS - Personal Data Server\n"
+			}
+		}
+	},
+	{
+		"case": "empty-health-ref",
+		"host": "polycule.social",
+		"responses": {
+			"/xrpc/_health": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json; charset=utf-8",
+					"server": "Caddy",
+					"x-powered-by": "Express"
+				},
+				"body": "{}"
+			},
+			"/xrpc/com.atproto.server.describeServer": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json; charset=utf-8",
+					"server": "Caddy",
+					"x-powered-by": "Express"
+				},
+				"body": "{\"did\":\"did:web:polycule.social\",\"availableUserDomains\":[\".polycule.social\"],\"inviteCodeRequired\":true,\"links\":{},\"contact\":{\"email\":\"admin@polycule.live\"}}"
+			},
+			"/": {
+				"status": 200,
+				"headers": {
+					"content-type": "text/plain; charset=utf-8",
+					"server": "Caddy",
+					"x-powered-by": "Express"
+				},
+				"body": "\n         __                         __\n        /\\ \\__                     /\\ \\__\n    __  \\ \\ ,_\\  _____   _ __   ___\\ \\ ,_\\   ___\n  /'__'\\ \\ \\ \\/ /\\ '__'\\/\\''__\\/ __'\\ \\ \\/  / __'\\\n /\\ \\L\\.\\_\\ \\ \\_\\ \\ \\L\\ \\ \\ \\//\\ \\L\\ \\ \\ \\_/\\ \\L\\ \\\n \\ \\__/.\\_\\\\ \\__\\\\ \\ ,__/\\ \\_\\\\ \\____/\\ \\__\\ \\____/\n  \\/__/\\/_/ \\/__/ \\ \\ \\/  \\/_/ \\/___/  \\/__/\\/___/\n                   \\ \\_\\\n                    \\/_/\n\n\nThis is an AT Protocol Personal Data Server (aka, an atproto PDS)\n\nMost API routes are under /xrpc/\n\n      Code: https://github.com/bluesky-social/atproto\n Self-Host: https://github.com/bluesky-social/pds\n  Protocol: https://atproto.com\n"
+			}
+		}
+	}
+]
