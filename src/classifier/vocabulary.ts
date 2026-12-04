@@ -31,7 +31,7 @@ export const LABELS = {
 	cirrus: {
 		value: "pds-cirrus",
 		name: "Cirrus PDS",
-		description: "Account hosted on a Cirrus PDS (Cloudflare Workers).",
+		description: "Account hosted on a Cirrus PDS.",
 	},
 	cocoon: {
 		value: "pds-cocoon",
