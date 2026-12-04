@@ -71,6 +71,12 @@ async function admin(request: Request, url: URL): Promise<Response> {
 			if (url.searchParams.get("apply") === "1") await labeler().applyVerdicts([{ host, verdict }]);
 			return Response.json(verdict);
 		}
+		case "/admin/reissue": {
+			const host = url.searchParams.get("host");
+			if (!host) return xrpcError(400, "InvalidRequest", "host is required");
+			const after = url.searchParams.get("after") ?? "";
+			return Response.json(await labeler().reissueHost(host, after));
+		}
 		case "/admin/sync": {
 			const host = url.searchParams.get("host");
 			if (!host) return xrpcError(400, "InvalidRequest", "host is required");

@@ -154,6 +154,32 @@ describe("LabelerDO", () => {
 		expect(labels.map((l) => l.uri).sort()).toEqual(["did:plc:hhh1", "did:plc:hhh2"]);
 		expect((await labeler().queryLabels(["*"])).labels).toEqual([]);
 	});
+
+	it("reissues a host's current labels with new seqs, in pages", async () => {
+		const host = "r.example.invalid";
+		await labeler().applyVerdicts([{ host, verdict: named("pds-pegasus") }]);
+		await labeler().applyMoves([
+			{ did: "did:plc:rrr1", host, seq: 1 },
+			{ did: "did:plc:rrr2", host, seq: 1 },
+			{ did: "did:plc:rrr3", host, seq: 1 },
+		]);
+		const before = (await labeler().stats()).seq;
+
+		const first = await labeler().reissueHost(host, "", 2);
+		expect(first).toEqual({ reissued: 2, next: "did:plc:rrr2" });
+		const rest = await labeler().reissueHost(host, first.next, 2);
+		expect(rest).toEqual({ reissued: 1 });
+		expect((await labeler().stats()).seq).toBe(before + 3);
+
+		// Still one current label per account, now carrying the new seqs.
+		const { labels } = await labeler().queryLabels(["did:plc:rrr*"]);
+		expect(labels.map((l) => [l.uri, l.val])).toEqual([
+			["did:plc:rrr1", "pds-pegasus"],
+			["did:plc:rrr2", "pds-pegasus"],
+			["did:plc:rrr3", "pds-pegasus"],
+		]);
+		expect(labels.every(verifies)).toBe(true);
+	});
 });
 
 describe("IdentityDO → LabelerDO", () => {

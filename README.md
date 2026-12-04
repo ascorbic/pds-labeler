@@ -22,14 +22,16 @@ The label vocabulary is a fixed allowlist in [src/classifier/vocabulary.ts](src/
 
 ## Routes
 
-| Route                                                |                                                                        |
-| ---------------------------------------------------- | ---------------------------------------------------------------------- |
-| `GET /xrpc/com.atproto.label.subscribeLabels`        | Label stream (`?cursor=` to replay)                                    |
-| `GET /xrpc/com.atproto.label.queryLabels`            | Current labels for `uriPatterns` (trailing `*` for prefix)             |
-| `GET /hosts.json`                                    | Every host seen, with its verdict, evidence and labelled-account count |
-| `POST /admin/{sweep,start,stop,stats,classify,sync}` | Operator routes, `Authorization: Bearer $ADMIN_TOKEN`                  |
+| Route                                                        |                                                                        |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| `GET /xrpc/com.atproto.label.subscribeLabels`                | Label stream (`?cursor=` to replay)                                    |
+| `GET /xrpc/com.atproto.label.queryLabels`                    | Current labels for `uriPatterns` (trailing `*` for prefix)             |
+| `GET /hosts.json`                                            | Every host seen, with its verdict, evidence and labelled-account count |
+| `POST /admin/{sweep,start,stop,stats,classify,sync,reissue}` | Operator routes, `Authorization: Bearer $ADMIN_TOKEN`                  |
 
 `POST /admin/classify?host=…` runs the classifier against one host and returns the verdict. Add `&apply=1` to record it.
+
+`POST /admin/reissue?host=…` re-emits the current labels of a host's accounts with new seqs, for subscribers that missed them. It handles 1,000 accounts per call; pass the returned `next` as `&after=` to continue. `/admin/stats` lists connected `subscribeLabels` clients with their user agent and cursor.
 
 ## Setup
 

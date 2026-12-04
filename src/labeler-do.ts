@@ -46,6 +46,16 @@ interface SocketState {
 	cursor: number;
 	/** True once backfill has caught up and the socket gets live labels. */
 	live: boolean;
+	/** Client user agent and connect time, for operator stats. */
+	ua?: string;
+	since?: string;
+}
+
+export interface SubscriberStats {
+	ua: string | null;
+	since: string | null;
+	cursor: number;
+	live: boolean;
 }
 
 interface LabelRow extends Record<string, SqlStorageValue> {
@@ -369,10 +379,14 @@ export class LabelerDO extends DurableObject<Cloudflare.Env> {
 		const cursorParam = new URL(request.url).searchParams.get("cursor");
 		const { 0: client, 1: server } = new WebSocketPair();
 		this.ctx.acceptWebSocket(server);
+		const who = {
+			ua: request.headers.get("user-agent")?.slice(0, 200) ?? undefined,
+			since: new Date().toISOString(),
+		};
 
 		const head = this.#headSeq();
 		if (cursorParam === null) {
-			server.serializeAttachment({ cursor: head, live: true } satisfies SocketState);
+			server.serializeAttachment({ cursor: head, live: true, ...who } satisfies SocketState);
 		} else {
 			const cursor = Number(cursorParam);
 			if (!Number.isSafeInteger(cursor) || cursor < 0) {
@@ -382,7 +396,7 @@ export class LabelerDO extends DurableObject<Cloudflare.Env> {
 				server.send(errorFrame("FutureCursor", "Cursor is ahead of the latest label"));
 				server.close(1008, "FutureCursor");
 			} else {
-				server.serializeAttachment({ cursor, live: false } satisfies SocketState);
+				server.serializeAttachment({ cursor, live: false, ...who } satisfies SocketState);
 				this.ctx.waitUntil(this.#backfill(server));
 			}
 		}
@@ -549,12 +563,54 @@ export class LabelerDO extends DurableObject<Cloudflare.Env> {
 			.map((r) => r.host);
 	}
 
+	/**
+	 * Re-emit the current labels of a host's accounts with new seqs, for
+	 * subscribers that missed them (one that joined without a cursor after
+	 * they were issued only sees later labels). Pages by DID; pass the
+	 * returned `next` back as `after` to continue.
+	 */
+	reissueHost(host: string, after = "", limit = 1000): { reissued: number; next?: string } {
+		const sent: SignedLabel[] = [];
+		const seqs: number[] = [];
+		let last: string | undefined;
+		this.ctx.storage.transactionSync(() => {
+			const rows = this.#sql
+				.exec<{ did: string; val: string }>(
+					"SELECT did, val FROM subjects WHERE host = ? AND did > ? AND val IS NOT NULL ORDER BY did LIMIT ?",
+					host,
+					after,
+					limit,
+				)
+				.toArray();
+			const cts = new Date().toISOString();
+			for (const row of rows) {
+				this.#emit({ ver: 1, src: this.#sign.did, uri: row.did, val: row.val, cts }, sent, seqs);
+			}
+			if (rows.length === limit) last = rows.at(-1)!.did;
+		});
+		this.#broadcast(sent, seqs);
+		return last ? { reissued: sent.length, next: last } : { reissued: sent.length };
+	}
+
+	subscribers(): SubscriberStats[] {
+		return this.ctx.getWebSockets().map((ws) => {
+			const state = ws.deserializeAttachment() as SocketState | null;
+			return {
+				ua: state?.ua ?? null,
+				since: state?.since ?? null,
+				cursor: state?.cursor ?? 0,
+				live: state?.live ?? false,
+			};
+		});
+	}
+
 	stats(): {
 		hosts: number;
 		labelledHosts: number;
 		subjects: number;
 		labelled: number;
 		seq: number;
+		subscribers: SubscriberStats[];
 	} {
 		const q = (sql: string) => this.#sql.exec<{ n: number }>(sql).one().n;
 		return {
@@ -563,6 +619,7 @@ export class LabelerDO extends DurableObject<Cloudflare.Env> {
 			subjects: q("SELECT count(*) AS n FROM subjects"),
 			labelled: q("SELECT count(*) AS n FROM subjects WHERE val IS NOT NULL"),
 			seq: this.#headSeq(),
+			subscribers: this.subscribers(),
 		};
 	}
 }
