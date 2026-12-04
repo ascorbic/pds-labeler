@@ -1,5 +1,79 @@
 This file provides guidance to agentic coding tools when working with code in this repository.
 
+## ⚠️ Remaining Template Setup
+
+The project has been set up from ascorbic/worker-template (name, README, tests), but these steps still need doing by someone with admin access to the repository and Cloudflare account. They couldn't be run from an agent session.
+
+1. **Workers Builds**: Deploys run on Cloudflare's [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/), not GitHub Actions. Tell the user to connect the repository in the Cloudflare dashboard (Worker → **Settings** → **Build**), leaving the build command empty and setting the deploy command to `pnpm run deploy` (`cf deploy`, which builds first).
+
+2. **GitHub Secrets**: For `CLAUDE_CODE_OAUTH_TOKEN` (used by claude.yml): Tell the user to open Claude Code and run the `/install-github-app` command, which will guide them through setting up the GitHub app and automatically add the secret to their repository. Note: The user must be a repository admin to install the GitHub app and add secrets.
+
+3. **Repository Settings and Branch Protection**: Configure repository settings and branch protection rules using the GitHub CLI. Get the current repository name first:
+
+   ```bash
+   # Get repository name (format: owner/repo)
+   REPO=$(gh repo view --json nameWithOwner -q .nameWithOwner)
+
+   # Configure repository settings
+   gh api repos/$REPO --method PATCH \
+     -f allow_squash_merge=true \
+     -f allow_merge_commit=false \
+     -f allow_rebase_merge=false \
+     -f delete_branch_on_merge=true \
+     -f allow_auto_merge=true \
+     -f allow_update_branch=true \
+     -f squash_merge_commit_message=COMMIT_MESSAGES \
+     -f squash_merge_commit_title=COMMIT_OR_PR_TITLE \
+     -f has_wiki=false
+
+   # Create branch protection ruleset for main branch
+   gh api repos/$REPO/rulesets --method POST --input - <<'EOF'
+   {
+     "name": "main",
+     "target": "branch",
+     "enforcement": "active",
+     "conditions": {
+       "ref_name": {
+         "include": ["~DEFAULT_BRANCH"],
+         "exclude": []
+       }
+     },
+     "rules": [
+       {"type": "deletion"},
+       {"type": "non_fast_forward"},
+       {"type": "required_linear_history"},
+       {
+         "type": "pull_request",
+         "parameters": {
+           "required_approving_review_count": 0,
+           "dismiss_stale_reviews_on_push": false,
+           "require_code_owner_review": false,
+           "require_last_push_approval": false,
+           "required_review_thread_resolution": false,
+           "allowed_merge_methods": ["merge", "squash", "rebase"]
+         }
+       },
+       {
+         "type": "required_status_checks",
+         "parameters": {
+           "strict_required_status_checks_policy": true,
+           "do_not_enforce_on_create": true,
+           "required_status_checks": [
+             {"context": "test"},
+             {"context": "Validate PR title"}
+           ]
+         }
+       }
+     ],
+     "bypass_actors": [
+       {"actor_type": "RepositoryRole", "actor_id": 5, "bypass_mode": "always"}
+     ]
+   }
+   EOF
+   ```
+
+After setup, remove this section from AGENTS.md.
+
 ## Repository Structure
 
 An atproto labeller that labels accounts by the PDS software their host runs. A Cloudflare Worker built with the `cf` CLI, Vite+ and the Cloudflare Vite plugin. See README.md for the architecture.
