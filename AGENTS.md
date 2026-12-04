@@ -2,11 +2,9 @@ This file provides guidance to agentic coding tools when working with code in th
 
 ## ⚠️ Remaining Template Setup
 
-The project has been set up from ascorbic/worker-template (name, README, tests), and repository settings and branch protection are configured, but these steps still need doing by the user (they can't be done from an agent session).
+The project has been set up from ascorbic/worker-template. Repository settings, branch protection and Workers Builds (pushes to `main` deploy with `pnpm run deploy`) are configured. One step still needs doing by the user, as it can't be done from an agent session:
 
-1. **Workers Builds**: Deploys run on Cloudflare's [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/), not GitHub Actions. Tell the user to connect the repository in the Cloudflare dashboard (Worker → **Settings** → **Build**), leaving the build command empty and setting the deploy command to `pnpm run deploy` (`cf deploy`, which builds first).
-
-2. **GitHub Secrets**: For `CLAUDE_CODE_OAUTH_TOKEN` (used by claude.yml): Tell the user to open Claude Code and run the `/install-github-app` command, which will guide them through setting up the GitHub app and automatically add the secret to their repository. Note: The user must be a repository admin to install the GitHub app and add secrets.
+- **GitHub Secrets**: For `CLAUDE_CODE_OAUTH_TOKEN` (used by claude.yml): Tell the user to open Claude Code and run the `/install-github-app` command, which will guide them through setting up the GitHub app and automatically add the secret to their repository. Note: The user must be a repository admin to install the GitHub app and add secrets.
 
 After setup, remove this section from AGENTS.md.
 

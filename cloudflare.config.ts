@@ -7,6 +7,7 @@ export default defineConfig({
 		entrypoint,
 		compatibilityDate: "2026-12-01",
 		compatibilityFlags: ["nodejs_compat"],
+		domains: ["pds-labeler.cirrus.earth"],
 		triggers: [
 			// Daily host sweep: listHosts → fingerprint queue.
 			triggers.scheduled({ schedule: "17 4 * * *" }),
@@ -28,7 +29,7 @@ export default defineConfig({
 				name: "pds-labeler-fingerprint",
 			}),
 			// The labeller account's DID. Labels are issued with this as `src`.
-			LABELER_DID: bindings.text("did:plc:replace-me"),
+			LABELER_DID: bindings.text("did:plc:xpe6zm4wmse4work4mkkzze5"),
 			// Relay used for the host list.
 			RELAY_URL: bindings.text("https://relay1.us-east.bsky.network"),
 			PLC_URL: bindings.text("https://plc.directory"),
